@@ -9,8 +9,7 @@ export interface PercorsoTerapeutico {
     stato: 'ATTIVO' | 'CONCLUSO' | 'SOSPESO';
     numeroSedutePreviste?: number;
     numeroSeduteEffettuate?: number;
-    medico?: {
-        nome: string;
-        cognome: string;
-    };
+    /** Nome e cognome dello specialista, come restituiti dal backend (DTO) */
+    medicoNome?: string;
+    medicoCognome?: string;
 }

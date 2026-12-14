@@ -95,7 +95,8 @@ export const routes: Routes = [
                         loadComponent: () => import('./pages/lista-pazienti/lista-pazienti.component').then(m => m.ListaPazientiComponent)
                     },
                     {
-                        path: ':id',
+                        // Il parametro deve chiamarsi come l'input del componente (pazienteId), letto con withComponentInputBinding
+                        path: ':pazienteId',
                         canActivate: [roleGuard],
                         data: { roles: ROLE_VISIBILITY.CARTELLA_CLINICA },
                         loadComponent: () => import('./pages/cartella-clinica/cartella-clinica.component').then(m => m.CartellaClinicaComponent)

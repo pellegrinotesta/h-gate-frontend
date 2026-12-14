@@ -14,13 +14,8 @@
         </div>
         <span class="toolbar-spacer"></span>
         <button mat-flat-button color="primary" (click)="scaricaPdf()" [disabled]="isExporting() || !paziente()">
-            @if(isExporting()) {
-            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
-            Generazione…
-            } @else {
-            <mat-icon class="material-icons-outlined">picture_as_pdf</mat-icon>
-            Scarica PDF
-            }
+            <mat-icon class="material-icons-outlined">{{ isExporting() ? 'hourglass_top' : 'picture_as_pdf' }}</mat-icon>
+            {{ isExporting() ? 'Generazione…' : 'Scarica PDF' }}
         </button>
     </div>
 
@@ -126,9 +121,8 @@
                                     <span><mat-icon>calendar_today</mat-icon>{{ referto.dataEmissione | date:
                                         'dd/MM/yyyy' }}</span>
                                     <span><mat-icon>category</mat-icon>{{ referto.tipoReferto }}</span>
-                                    @if(referto.medico) {
-                                    <span><mat-icon>person</mat-icon>{{ referto.medico.nome }} {{ referto.medico.cognome
-                                        }}</span>
+                                    @if(nomeMedico(referto)) {
+                                    <span><mat-icon>person</mat-icon>{{ nomeMedico(referto) }}</span>
                                     }
                                     @if(referto.isFirmato) {
                                     <span class="firmato-badge"><mat-icon>verified</mat-icon>Firmato</span>
@@ -189,9 +183,8 @@
                                 <div class="record-meta">
                                     <span><mat-icon>calendar_today</mat-icon>{{ valutazione.dataValutazione | date:
                                         'dd/MM/yyyy' }}</span>
-                                    @if(valutazione.medico) {
-                                    <span><mat-icon>person</mat-icon>{{ valutazione.medico.nome }} {{
-                                        valutazione.medico.cognome }}</span>
+                                    @if(nomeMedico(valutazione)) {
+                                    <span><mat-icon>person</mat-icon>{{ nomeMedico(valutazione) }}</span>
                                     }
                                 </div>
                             </div>
@@ -208,11 +201,11 @@
                             [editMode]="false" [showButtons]="false">
                         </app-generic-form>
 
-                        @if(valutazioneSelezionata()!.punteggi) {
+                        @if(punteggiDi(valutazioneSelezionata()).length > 0) {
                         <div class="punteggi-section">
                             <p class="punteggi-title">Punteggi</p>
                             <div class="punteggi-grid">
-                                @for(entry of $any(valutazioneSelezionata()!.punteggi) | keyvalue; track entry.key) {
+                                @for(entry of punteggiDi(valutazioneSelezionata()); track entry.key) {
                                 <div class="punteggio-item">
                                     <span class="punteggio-key">{{ entry.key }}</span>
                                     <span class="punteggio-value">{{ entry.value }}</span>
@@ -265,9 +258,8 @@
                                 <div class="record-meta">
                                     <span><mat-icon>calendar_today</mat-icon>{{ percorso.dataInizio | date: 'dd/MM/yyyy'
                                         }}</span>
-                                    @if(percorso.medico) {
-                                    <span><mat-icon>person</mat-icon>{{ percorso.medico.nome }} {{
-                                        percorso.medico.cognome }}</span>
+                                    @if(nomeMedico(percorso)) {
+                                    <span><mat-icon>person</mat-icon>{{ nomeMedico(percorso) }}</span>
                                     }
                                     <span [class]="'stato-badge ' + getStatoPercorsoClass(percorso.stato)">{{
                                         percorso.stato }}</span>

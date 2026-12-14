@@ -4,10 +4,10 @@ export interface ValutazionePsicologica {
     medicoId: number;
     dataValutazione: Date;
     tipoTest: string;
-    punteggi?: Record<string, any>;
+    /** Punteggi come stringa JSON, es. '{"QI totale": 102}' (così li salva e restituisce il backend) */
+    punteggi?: string;
     interpretazione?: string;
-    medico?: {
-        nome: string;
-        cognome: string;
-    };
+    /** Nome e cognome dello specialista, come restituiti dal backend (DTO) */
+    medicoNome?: string;
+    medicoCognome?: string;
 }

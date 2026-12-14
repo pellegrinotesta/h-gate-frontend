@@ -101,8 +101,8 @@ export class CartellaClinicaComponent extends BasePageComponent {
     forkJoin({
       paziente: this.pazientiService.getById(pazienteId).pipe(catchError(err => this.sezioneNonDisponibile(err, null))),
       referti: this.refertoService.listaRefertiPaziente(pazienteId).pipe(catchError(err => this.sezioneNonDisponibile(err, []))),
-      percorsi: this.percorsoService.percorsoTerapeuticoPazienteAndMedico(pazienteId).pipe(catchError(err => this.sezioneNonDisponibile(err, []))),
-      valutazioni: this.valutazioniService.valutazioniPsicologichePazienteAndMedico(pazienteId).pipe(catchError(err => this.sezioneNonDisponibile(err, []))),
+      percorsi: this.percorsoService.getByPaziente(pazienteId).pipe(catchError(err => this.sezioneNonDisponibile(err, []))),
+      valutazioni: this.valutazioniService.getByPaziente(pazienteId).pipe(catchError(err => this.sezioneNonDisponibile(err, []))),
       allegati: this.allegatoService.getByPazienteId(pazienteId).pipe(catchError(err => this.sezioneNonDisponibile(err, [])))
     }).subscribe({
       next: ({ paziente, referti, percorsi, valutazioni, allegati }) => {
@@ -118,6 +118,24 @@ export class CartellaClinicaComponent extends BasePageComponent {
         this.isLoading = false;
       }
     });
+  }
+
+  /** Punteggi di una valutazione (stringa JSON dal backend) come elenco chiave/valore; vuoto se assenti o non validi */
+  punteggiDi(v: ValutazionePsicologica | null): { key: string; value: unknown }[] {
+    if (!v?.punteggi) return [];
+    try {
+      const obj = JSON.parse(v.punteggi);
+      return obj && typeof obj === 'object' && !Array.isArray(obj)
+        ? Object.entries(obj).map(([key, value]) => ({ key, value }))
+        : [];
+    } catch {
+      return [];
+    }
+  }
+
+  /** "Nome Cognome" dello specialista, o stringa vuota se il backend non lo fornisce */
+  nomeMedico(r: { medicoNome?: string; medicoCognome?: string }): string {
+    return `${r.medicoNome ?? ''} ${r.medicoCognome ?? ''}`.trim();
   }
 
   /** Valore di ripiego per una sezione che il backend non restituisce (es. accesso negato). */

@@ -3,11 +3,10 @@ export interface Referto {
     titolo: string;
     dataEmissione: Date;
     tipoReferto: string;
-    medico: {
-        nome: string;
-        cognome: string;
-        specializzazione: string;
-    };
+    /** Specialista che ha emesso il referto (dal RefertoDTO del backend) */
+    medicoNome?: string;
+    medicoCognome?: string;
+    medicoSpecializzazione?: string;
     diagnosi: string;
     hasAllegati: boolean;
     isFirmato?: boolean;
